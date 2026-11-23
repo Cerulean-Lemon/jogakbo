@@ -4,24 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <title>조각보 — 가장 귀한 것을 감싸다</title>
-  <meta name="description" content="조각보 — 가장 귀한 것을 감싸다">
+  <title>조각보 — 귀한 것을 감싸다</title>
+  <meta name="description" content="보자기가 감싸 온 가장 귀한 것은, 처음부터 사람이었다. 모시 조각으로 지은 QR과 일곱 장의 사진. 2026 정기전 패션파트 박성민.">
 
-  <!-- 카카오톡·SNS 링크 미리보기 (이미지 넣으면 경로 수정) -->
-  <meta property="og:title" content="조각보 — 가장 귀한 것을 감싸다">
-  <meta property="og:description" content="조각보 — 가장 귀한 것을 감싸다">
-  <!-- <meta property="og:image" content="images/thumbnail.webp"> -->
+  <!-- 카카오톡·SNS 링크 미리보기 -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cerulean-lemon.github.io/jogakbo/">
+  <meta property="og:title" content="조각보 — 귀한 것을 감싸다">
+  <meta property="og:description" content="보자기가 감싸 온 가장 귀한 것은, 처음부터 사람이었다. · 2026 정기전">
+  <meta property="og:image" content="https://cerulean-lemon.github.io/jogakbo/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- 첫 화면 사진은 먼저 받아 두기 -->
+  <link rel="preload" as="image" href="images/photos/photo-04.webp">
 
   <link rel="stylesheet" href="fonts/pretendard/pretendard.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- 페이지를 얼마나 읽었는지 (맨 위 가는 선) -->
+  <div class="read-progress" aria-hidden="true"></div>
+
   <header class="topbar">
     <a class="topbar__logo" href="#top">조각보</a>
     <nav class="topbar__nav" aria-label="메뉴">
+      <a href="#story">Story</a>
       <a href="#work">Work</a>
-      <a href="#about">About</a>
       <a href="#info">Info</a>
     </nav>
   </header>
@@ -29,103 +40,264 @@
   <main id="top">
 
     <!--
-      세 컷 시퀀스: 하나의 화면(stage)이 고정된 채 스크롤에 따라 진행
-      01 어둠 속에서 전신이 서서히 떠오름
-      [컴퓨터] 하나로 이어 붙인 영상 (images/seq/main/, 243장)
-        0001~0121 영상 1: 카메라가 다가가며 천이 가리개로 바뀜 (끝 장면 = 2컷)
-        0122~0243 영상 2: 가리개를 벗고 정면을 응시 (끝 장면 = 3컷)
-      [휴대폰] 사진만 사용 (영상은 불러오지 않음)
-        02~03 조각이 사방에서 날아와 맞춰지며 이전 컷을 덮음
-      사진 교체: img의 src와 data-src 경로만 바꾸면 됨
-      영상 교체: 폴더 안의 0001.webp~ 프레임과 data-count(장수)를 바꾸면 됨
+      일곱 장의 사진 시퀀스: 겹겹이 감싸인 몸에서, 한 겹씩 걷어 내 사람이 드러나기까지
+      하나의 화면(stage)이 고정된 채, 스크롤하면 다음 사진이 조각보처럼 조각조각 모여 이전 사진을 덮음
+      photo-04 → 05 → 01 → 02 → 03 → 06 → 07
+      사진마다 아래 .captions의 문장이 한 줄씩 짝지어짐 (순서대로)
+
+      data-focus      휴대폰처럼 세로로 긴 화면에서 사진을 자를 때 기준점 (가로% 세로%)
+      data-depth      깊이 지도 (흰색 = 가까움, 검은색 = 멂). 기울이거나 스크롤하면 사진이 입체적으로 움직임
+      data-zoom       스크롤하는 동안 카메라가 다가가는 정도 (0.2 = 가까운 곳 기준 20%)
+      data-dolly      카메라가 다가가는 지점 (가로% 세로%, 없으면 data-focus)
+      data-transition fly = 조각이 사방에서 날아와 맞춰짐 (배경이 바뀔 때)
+                      soft = 제자리에서 조각이 스며들듯 바뀜 (같은 배경끼리)
+      사진 교체·순서 변경: 아래 layer 줄의 순서와 data-src만 바꾸면 됨
     -->
-    <section class="story" aria-label="조각보 세 컷">
+    <section class="story" aria-label="조각보 — 일곱 장의 사진">
       <div class="stage">
 
         <figure class="frame">
-          <img class="layer layer--first" src="images/cut-01.webp" alt="CUT 01 — 조각보로 완전히 감싸인 전신">
-
-          <!-- 컴퓨터용: 영상 → 3컷 사진 (data-junction: 2컷 장면이 나오는 프레임 번호) -->
-          <canvas class="layer layer--video only-desktop" data-src="images/seq/main/" data-count="243" data-junction="121" role="img" aria-label="CUT 02 — 조각보 가리개를 두르고 고개 숙인 모습"></canvas>
-          <img class="layer layer--still only-desktop" src="images/cut-03.webp" alt="CUT 03 — 가리개 없이 정면을 바라보는 체스트샷" loading="lazy">
-
-          <!-- 휴대폰용: 조각 전환 -->
-          <div class="layer layer--pieces only-mobile" data-cut="2" data-src="images/cut-02.webp" data-seed="2" role="img" aria-label="CUT 02 — 조각보 가리개를 두르고 고개 숙인 모습"></div>
-          <div class="layer layer--pieces only-mobile" data-cut="3" data-src="images/cut-03.webp" data-seed="3" role="img" aria-label="CUT 03 — 가리개 없이 정면을 바라보는 체스트샷"></div>
+          <img class="layer layer--first" src="images/photos/photo-04.webp" data-focus="50% 50%" data-depth="images/photos/depth-04.webp" data-zoom="0.24" data-dolly="51% 32%"
+               alt="조각보 천을 머리부터 덮어쓰고 앉은 모습">
+          <div class="layer layer--pieces" data-src="images/photos/photo-05.webp" data-focus="50% 40%" data-depth="images/photos/depth-05.webp" data-zoom="0.08" data-dolly="50% 30%" data-transition="soft" data-seed="5"
+               role="img" aria-label="조각보 천에 감싸인 채 얼굴만 드러내고 정면을 바라보는 모습"></div>
+          <div class="layer layer--pieces" data-src="images/photos/photo-01.webp" data-focus="50% 40%" data-depth="images/photos/depth-01.webp" data-zoom="0.08" data-dolly="50% 35%" data-transition="fly" data-seed="1"
+               role="img" aria-label="빨간 테를 두른 모시 가리개 너머로 정면을 바라보는 모습"></div>
+          <div class="layer layer--pieces" data-src="images/photos/photo-02.webp" data-focus="78% 40%" data-depth="images/photos/depth-02.webp" data-zoom="0.08" data-dolly="72% 32%" data-transition="soft" data-seed="2"
+               role="img" aria-label="가리개를 걷고 위를 올려다보는 얼굴"></div>
+          <div class="layer layer--pieces" data-src="images/photos/photo-03.webp" data-focus="68% 40%" data-depth="images/photos/depth-03.webp" data-zoom="0.08" data-dolly="62% 30%" data-transition="soft" data-seed="3"
+               role="img" aria-label="모시 조각보 커튼을 젖히고 걸어 나오는 모습"></div>
+          <div class="layer layer--pieces" data-src="images/photos/photo-06.webp" data-focus="38% 55%" data-depth="images/photos/depth-06.webp" data-zoom="0.06" data-transition="fly" data-seed="6"
+               role="img" aria-label="조각보 한복 치맛자락을 잡고 걷는 전신"></div>
+          <div class="layer layer--pieces" data-src="images/photos/photo-07.webp" data-focus="52% 55%" data-depth="images/photos/depth-07.webp" data-zoom="0.1" data-dolly="52% 40%" data-transition="soft" data-seed="7"
+               role="img" aria-label="조각보 한복을 입고 정면으로 선 전신"></div>
         </figure>
 
         <div class="title">
-          <p class="title__label">2026 정기전</p>
+          <p class="title__label">2026 정기전 · 약 3분</p>
           <h1>조각보</h1>
-          <p class="title__sub">가장 귀한 것을 감싸다</p>
+          <p class="title__sub">귀한 것을 감싸다</p>
         </div>
 
         <p class="scroll-hint" aria-hidden="true"><span>Scroll</span></p>
 
-        <!-- 컷별 설명 (예시 문구) -->
+        <!-- 아이폰은 기울기 센서를 쓰려면 한 번 눌러 허락받아야 함 (script.js가 필요할 때만 보여줌) -->
+        <button type="button" class="tilt-toggle" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="8" y="2.5" width="8" height="14" rx="1.5" transform="rotate(-15 12 9.5)"/>
+            <path d="M4 18.5c2.4 1.9 5.2 2.8 8 2.8s5.6-.9 8-2.8"/>
+          </svg>
+          <span>기울여 보기</span>
+        </button>
+
+        <!-- 사진마다 한 줄씩: 스크롤하는 만큼 한 단어씩 밝아짐 -->
         <div class="captions">
-          <div class="caption">
-            <p class="caption__num">01</p>
-            <h2>감싸다</h2>
-            <p>가장 귀한 것은<br>먼저 감싸 둔다.</p>
-          </div>
-          <div class="caption">
-            <p class="caption__num">02</p>
-            <h2>머금다</h2>
-            <p>조각보 아래 고개를 숙인 채,<br>아직 드러내지 않은 마음.</p>
-          </div>
-          <div class="caption">
-            <p class="caption__num">03</p>
-            <h2>마주하다</h2>
-            <p>가리개를 걷고,<br>비로소 정면을 마주한다.</p>
-          </div>
+          <p class="caption">옛사람들은 가장 귀한 것을<br>보자기에 쌌습니다.</p>
+          <p class="caption">혼례의 예물도,<br>건네는 마음도, 쌓아 둔 복도.</p>
+          <p class="caption">자투리 천 한 조각도 버리지 않고<br>이어 지은 보자기, 조각보.</p>
+          <p class="caption">이토록 정성껏 감싸 둔 것은,<br>무엇이었을까.</p>
+          <p class="caption">한 겹씩 걷어 내자,</p>
+          <p class="caption">천 아래 숨어 있던 걸음이<br>한 발짝씩 드러났습니다.</p>
+          <p class="caption">그 안에 있던 것은,<br><em>처음부터 사람이었습니다.</em></p>
         </div>
 
-        <ol class="cut-index" aria-hidden="true">
-          <li></li><li></li><li></li>
-        </ol>
+        <!-- 지금 몇 번째 사진인지 (script.js가 사진 수만큼 채움) -->
+        <ol class="cut-index" aria-hidden="true"></ol>
 
       </div>
     </section>
 
-    <!-- ========== WORK ========== -->
+    <!-- ========== STORY: 이 작업을 만든 이유 ==========
+      data-words  스크롤하는 만큼 한 단어씩 밝아지는 문장 (script.js)
+      <em>        강조할 말 (조각보 천의 살구색)
+    -->
+    <article class="tale" id="story" aria-label="작업 이야기">
+
+      <!-- 01 보자기 속 이야기: 작품이 흘러가는 방식 (사진 좋아하는 사람만 열어 보는 이야기) -->
+      <section class="tale__chapter">
+        <p class="tale__label"><span>01</span>보자기 속 이야기</p>
+        <p class="tale__big" data-words>전시장 벽에는 사진&nbsp;한&nbsp;장, <br>도록에는 모시로&nbsp;지은 조각보&nbsp;한&nbsp;장.</p>
+
+        <div class="scales" data-reveal>
+          <figure class="scales__item" style="--i: 0">
+            <img src="images/qr/jogakbo-qr.webp" alt="모시 조각으로 지은 조각보 QR" loading="lazy">
+            <figcaption><strong>조각보 QR</strong>도록</figcaption>
+          </figure>
+          <figure class="scales__item scales__item--large" style="--i: 1">
+            <img src="images/photos/print.webp" alt="빨간 테 모시 조각보 가리개를 두르고, 한 손을 턱 아래 모은 채 정면을 바라보는 모습" loading="lazy">
+            <figcaption><strong>사진</strong>전시장 · A0 인화</figcaption>
+          </figure>
+        </div>
+
+        <p class="tale__big" data-words>그 조각보 안에, 이야기를&nbsp;하나 감싸&nbsp;두었습니다. <br>겉으로는 보이지&nbsp;않게.</p>
+        <p class="tale__big tale__big--pause" data-words>사진 찍기를 좋아하는 사람이라면, <br>그&nbsp;앞에서 휴대폰을&nbsp;들&nbsp;테니까요.</p>
+        <p class="tale__big" data-words>카메라를 비추는 순간, <br>보자기가 열리고 감춰&nbsp;둔&nbsp;이야기가&nbsp;<em>펼쳐집니다.</em></p>
+      </section>
+
+      <!-- 02 시작: 이 작업을 시작한 이유 -->
+      <section class="tale__chapter">
+        <p class="tale__label"><span>02</span>시작</p>
+        <p class="tale__big" data-words>전시장에서 사람들은 작품을&nbsp;보는&nbsp;만큼, <br>사진을 찍습니다.</p>
+        <p class="tale__big" data-words>그 모습을 지켜보던 어느&nbsp;날, <br>조각보&nbsp;한&nbsp;장이 눈에&nbsp;들어왔습니다.</p>
+        <figure class="tale__jogakbo">
+          <img src="images/jogakbo.webp" alt="여러 색 비단 조각을 크고 작은 격자처럼 이어 붙인 조각보" loading="lazy">
+        </figure>
+        <p class="tale__big" data-words>크고 작은 천&nbsp;조각이 이어진&nbsp;격자가, <br>꼭&nbsp;<em>QR코드</em>를 닮아&nbsp;있었습니다.</p>
+        <p class="tale__big tale__big--pause" data-words>휴대폰을 드는 그&nbsp;습관이, <br>조금&nbsp;더&nbsp;즐거운&nbsp;경험이 될&nbsp;수는&nbsp;없을까.</p>
+        <p class="tale__big" data-words>그래서 조각보로 QR을&nbsp;짓기로&nbsp;했습니다. <br>카메라로&nbsp;비추면, 작품이 <em>휴대폰&nbsp;속에서 이어지도록.</em></p>
+      </section>
+
+      <!-- 03 아홉 조각의 QR: 화면이 고정된 채 QR이 조각조각 모여 완성됨 -->
+      <section class="qr-scene" aria-label="아홉 조각의 QR">
+        <div class="qr-scene__stage">
+          <p class="tale__label"><span>03</span>아홉 조각의 QR</p>
+          <div class="qr-scene__frame">
+            <div class="layer layer--pieces" data-src="images/qr/jogakbo-qr.webp" data-seed="9" data-transition="fly"
+                 role="img" aria-label="모시 조각을 이어 만든 조각보 QR 코드"></div>
+          </div>
+          <!-- QR이 모이는 만큼 한 단어씩 밝아짐 (script.js) -->
+          <p class="qr-scene__text">모시 천의 결은 그대로 살리고,<br>잇는 일은 디지털 위에서.<br>그렇게 <em>조각보 QR</em>을 지었습니다.</p>
+        </div>
+      </section>
+
+      <!-- 모시 아홉 색과 한국 전통색(오방색) -->
+      <section class="tale__chapter">
+        <p class="tale__big" data-words>아홉 가지 모시&nbsp;색에는, <br>한국의&nbsp;전통색 <em>오방색</em>이 담겨&nbsp;있습니다.</p>
+        <p class="tale__text" data-words>오방색은 동·서·남·북과 가운데를 청·백·적·흑·황 다섯 빛깔에 담은, 우리 전통의 바른 색입니다. 그&nbsp;사이에서 섞여 나온 색은 간색이라&nbsp;불렀습니다.</p>
+          <ul class="patchwork" data-reveal>
+            <li style="--i: 0"><img src="images/fabric/01-gray.webp" alt="회색 모시" loading="lazy"><span>회색</span></li>
+            <li style="--i: 1"><img src="images/fabric/02-sand.webp" alt="모래색 모시" loading="lazy"><span>모래색</span></li>
+            <li style="--i: 2"><img src="images/fabric/03-red.webp" alt="적색 모시" loading="lazy"><span>적색</span></li>
+            <li style="--i: 3"><img src="images/fabric/04-yellow.webp" alt="황색 모시" loading="lazy"><span>황색</span></li>
+            <li style="--i: 4"><img src="images/fabric/05-navy.webp" alt="남색 모시" loading="lazy"><span>남색</span></li>
+            <li style="--i: 5"><img src="images/fabric/06-green.webp" alt="녹색 모시" loading="lazy"><span>녹색</span></li>
+            <li style="--i: 6"><img src="images/fabric/07-purple.webp" alt="자주색 모시" loading="lazy"><span>자주</span></li>
+            <li style="--i: 7"><img src="images/fabric/08-ink.webp" alt="먹색 모시" loading="lazy"><span>먹색</span></li>
+            <li style="--i: 8"><img src="images/fabric/09-raw.webp" alt="생지 모시" loading="lazy"><span>생지</span></li>
+          </ul>
+
+        <!-- 아홉 색을 오방색으로 나눠 읽기 -->
+        <dl class="palette" data-reveal>
+          <div style="--i: 0">
+            <dt>정색<span>다섯 바른 색</span></dt>
+            <dd>
+              <p><i class="chip" style="--fabric: url('images/fabric/03-red.webp')"></i><b>적색</b>남쪽 · 불</p>
+              <p><i class="chip" style="--fabric: url('images/fabric/04-yellow.webp')"></i><b>황색</b>가운데 · 흙</p>
+              <p><i class="chip" style="--fabric: url('images/fabric/05-navy.webp')"></i><b>남색</b>동쪽의 청 · 나무</p>
+              <p><i class="chip" style="--fabric: url('images/fabric/08-ink.webp')"></i><b>먹색</b>북쪽의 흑 · 물</p>
+              <p><i class="chip" style="--fabric: url('images/fabric/09-raw.webp')"></i><b>생지</b>서쪽의 백 · 쇠, 물들이지 않은 흰빛</p>
+            </dd>
+          </div>
+          <div style="--i: 1">
+            <dt>간색<span>사이에서 난 색</span></dt>
+            <dd>
+              <p><i class="chip" style="--fabric: url('images/fabric/06-green.webp')"></i><b>녹색</b>동쪽의 청과 가운데의 황 사이</p>
+              <p><i class="chip" style="--fabric: url('images/fabric/07-purple.webp')"></i><b>자주</b>남쪽의 적과 북쪽의 흑 사이</p>
+            </dd>
+          </div>
+          <div style="--i: 2">
+            <dt>바탕<span>숨을 고르는 색</span></dt>
+            <dd>
+              <p><i class="chip" style="--fabric: url('images/fabric/01-gray.webp')"></i><b>회색</b>잿빛</p>
+              <p><i class="chip" style="--fabric: url('images/fabric/02-sand.webp')"></i><b>모래색</b>흙빛 · 강한 색 사이를 잇는 바탕</p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 04 조각보에 담긴 마음: 옆으로 넘겨 보는 카드 -->
+      <section class="tale__chapter tale__chapter--wide">
+        <p class="tale__label"><span>04</span>조각보가 감싸 온 것</p>
+        <p class="tale__big" data-words>조각보는 그저 <br>물건을&nbsp;싸는 천이 아니었습니다.</p>
+        <div class="cards">
+          <ol class="cards__track" aria-label="조각보에 담긴 다섯 가지 마음">
+            <li class="card" style="--fabric: url('images/fabric/08-ink.webp')">
+              <p class="card__num">01</p><h3>근검</h3>
+              <p>자투리 천 한 조각도 버리지&nbsp;않고, 모아서 이었습니다.</p>
+            </li>
+            <li class="card" style="--fabric: url('images/fabric/03-red.webp')">
+              <p class="card__num">02</p><h3>정성</h3>
+              <p>혼례 예물처럼 귀한 것은, 정성껏&nbsp;감싸서 건넸습니다.</p>
+            </li>
+            <li class="card" style="--fabric: url('images/fabric/04-yellow.webp')">
+              <p class="card__num">03</p><h3>복</h3>
+              <p>조각을 잇는 일은 복을&nbsp;잇는&nbsp;일. 보자기에 싸 둔 복은 그&nbsp;안에 간직된다고 믿었습니다.</p>
+            </li>
+            <li class="card" style="--fabric: url('images/fabric/07-purple.webp')">
+              <p class="card__num">04</p><h3>표현</h3>
+              <p>배움에서 밀려나 있던 조선의&nbsp;여성들에게, 조각을&nbsp;잇는&nbsp;일은 몇&nbsp;안&nbsp;되는&nbsp;창작이었습니다.</p>
+            </li>
+            <li class="card" style="--fabric: url('images/fabric/05-navy.webp')">
+              <p class="card__num">05</p><h3>조화</h3>
+              <p>정해진 도안 없이 이었지만, 전체는 끝내&nbsp;균형을&nbsp;이룹니다.</p>
+            </li>
+          </ol>
+          <div class="cards__nav">
+            <p class="cards__hint">옆으로 넘겨 보세요</p>
+            <div class="cards__dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 맺음 -->
+      <section class="tale__chapter tale__end">
+        <p class="tale__label"><span>05</span>가장 귀한 것</p>
+        <!-- 앞 장(근검·정성·복·표현·조화)에서 이어짐 → 이 작업이 사람을 감싼 이유 → 마음을 지닌 사람이 가장 귀하다 -->
+        <p class="tale__big" data-words>근검도,&nbsp;정성도,&nbsp;복도. <br>조각보는 늘 누군가의&nbsp;마음을 감싸&nbsp;왔습니다.</p>
+        <p class="tale__big" data-words>그래서 이 작업의 조각보는, <br><em>사람을 감쌉니다.</em></p>
+        <figure class="tale__portrait" data-reveal>
+          <img src="images/photos/print.webp" alt="빨간 테 모시 조각보 가리개를 두르고, 한 손을 턱 아래 모은 채 정면을 바라보는 모습" loading="lazy" style="--i: 0">
+        </figure>
+        <p class="tale__big" data-words>귀한 마음을 조각보에 담아&nbsp;온&nbsp;것은, <br>언제나&nbsp;사람이었습니다.</p>
+        <p class="tale__big tale__big--xl" data-words>가장 귀한 것은, <br><em>그&nbsp;마음을&nbsp;지닌 사람이니까요.</em></p>
+        <!-- 이미 스캔하고 들어온 사람에게: 스캔이 무엇이었는지 -->
+        <div class="tale__scan">
+          <p data-words>여러분이 휴대폰으로 비춘 작은 조각보는,<br>이 이야기를 감싸 둔 보자기였습니다.</p>
+          <p data-words>스캔은, 그 매듭을 푸는 일이었습니다.</p>
+          <p data-words>그리고 여러분이 푼 매듭 하나하나가,<br>이제 <em>이 조각보를 잇는 조각</em>이 되었습니다.</p>
+        </div>
+        <div class="tale__actions">
+          <button type="button" class="btn" data-share>이 조각보 건네기</button>
+          <a class="btn btn--ghost" href="#top">처음부터 다시 보기</a>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- ========== WORK: 작업 모아보기 ========== -->
     <section class="section" id="work">
       <header class="section__head">
         <p class="section-label">Work</p>
         <h2>작업</h2>
       </header>
 
-      <!-- 작업 01: 사진 3컷 -->
+      <!-- 작업 01: 사진 일곱 장 (위 시퀀스와 같은 순서) -->
       <article class="project">
         <div class="project__info">
           <p class="project__num">01</p>
-          <h3>가장 귀한 것을 감싸다</h3>
-          <p class="project__meta">Photography · 3 cuts · 2026</p>
+          <h3>귀한 것을 감싸다</h3>
+          <p class="project__meta">Photography · A0 print · 7-photo sequence · 2026</p>
           <p class="project__desc">
-            조각보에 완전히 감싸인 몸에서 시작해 가리개를 거두고 정면을 마주하기까지,
-            세 장면으로 이어지는 패션 사진.
+            조각보로 사람을 감싸 찍은 패션 사진 작업입니다.
+            전시장에는 A0 사진 한 장이, 도록에는 모시로 지은 조각보&nbsp;QR이 함께합니다.
           </p>
         </div>
 
+        <!-- 전시 작품: 전시장에 걸리는 A0 인쇄 사진 -->
+        <figure class="feature" data-reveal>
+          <button type="button" data-lightbox data-caption="전시 작품 · A0 인화" style="--i: 0"><img src="images/photos/print.webp" alt="빨간 테 모시 조각보 가리개를 두르고, 한 손을 턱 아래 모은 채 정면을 바라보는 모습" loading="lazy"></button>
+          <figcaption style="--i: 1"><strong>전시 작품</strong>A0(841×1189mm) 인화 · 프리미엄 에코매트지</figcaption>
+        </figure>
+
+        <p class="gallery__label">시퀀스 · 일곱 장</p>
         <ul class="gallery" data-reveal>
-          <li style="--i: 0">
-            <button type="button" data-lightbox data-caption="01 감싸다">
-              <img src="images/cut-01.webp" alt="CUT 01 — 조각보로 완전히 감싸인 전신" loading="lazy">
-            </button>
-            <p><span>01</span> 감싸다</p>
-          </li>
-          <li style="--i: 1">
-            <button type="button" data-lightbox data-caption="02 머금다">
-              <img src="images/cut-02.webp" alt="CUT 02 — 조각보 가리개를 두르고 고개 숙인 모습" loading="lazy">
-            </button>
-            <p><span>02</span> 머금다</p>
-          </li>
-          <li style="--i: 2">
-            <button type="button" data-lightbox data-caption="03 마주하다">
-              <img src="images/cut-03.webp" alt="CUT 03 — 가리개 없이 정면을 바라보는 체스트샷" loading="lazy">
-            </button>
-            <p><span>03</span> 마주하다</p>
-          </li>
+          <li style="--i: 0"><button type="button" data-lightbox data-caption="천을 머리부터 덮어쓰고 앉은 모습"><img src="images/photos/photo-04.webp" alt="조각보 천을 머리부터 덮어쓰고 앉은 모습" loading="lazy"></button></li>
+          <li style="--i: 1"><button type="button" data-lightbox data-caption="감싸인 채 얼굴을 드러낸 모습"><img src="images/photos/photo-05.webp" alt="조각보 천에 감싸인 채 얼굴만 드러내고 정면을 바라보는 모습" loading="lazy"></button></li>
+          <li style="--i: 2"><button type="button" data-lightbox data-caption="모시 가리개 너머의 정면"><img src="images/photos/photo-01.webp" alt="빨간 테를 두른 모시 가리개 너머로 정면을 바라보는 모습" loading="lazy"></button></li>
+          <li style="--i: 3"><button type="button" data-lightbox data-caption="가리개를 걷고 올려다봄"><img src="images/photos/photo-02.webp" alt="가리개를 걷고 위를 올려다보는 얼굴" loading="lazy"></button></li>
+          <li style="--i: 4"><button type="button" data-lightbox data-caption="조각보 커튼을 젖히고 나옴"><img src="images/photos/photo-03.webp" alt="모시 조각보 커튼을 젖히고 걸어 나오는 모습" loading="lazy"></button></li>
+          <li style="--i: 5"><button type="button" data-lightbox data-caption="치맛자락을 잡고 걷는 전신"><img src="images/photos/photo-06.webp" alt="조각보 한복 치맛자락을 잡고 걷는 전신" loading="lazy"></button></li>
+          <li style="--i: 6"><button type="button" data-lightbox data-caption="정면으로 선 전신"><img src="images/photos/photo-07.webp" alt="조각보 한복을 입고 정면으로 선 전신" loading="lazy"></button></li>
         </ul>
       </article>
 
@@ -136,9 +308,7 @@
           <h3>조각보 QR</h3>
           <p class="project__meta">Textile QR · 모시 9색 · 2026</p>
           <p class="project__desc">
-            아홉 가지 색의 모시 조각을 이어 지은 QR 코드.
-            도록과 전시장에서 스캔하면 이 페이지로 이어집니다.
-            사진과 같은 조각보의 원리를 다른 크기로 구현한 또 하나의 작업입니다.
+            아홉 가지 색의 모시 조각을 접사로 찍어 QR 격자에 맞춰 이어 지은, 실제로 스캔되는 조각보.
           </p>
         </div>
 
@@ -148,45 +318,6 @@
           </button>
         </div>
       </article>
-    </section>
-
-    <!-- ========== ABOUT ========== -->
-    <section class="section" id="about">
-      <header class="section__head">
-        <p class="section-label">About</p>
-        <h2>조각보 — 가장 귀한 것을 감싸다</h2>
-      </header>
-
-      <div class="about__text">
-        <p>
-          조각보는 쓰고 남은 천 조각을 한 땀씩 이어 만든 보자기입니다.
-          버려질 뻔한 조각들이 모여, 가장 귀한 것을 감싸는 한 장의 천이 됩니다.
-        </p>
-        <p>
-          이 작업은 그 감싸는 행위를 세 장면으로 풀어냅니다.
-          완전히 감싸인 몸에서 시작해, 가리개를 거두고, 마침내 드러나기까지.
-          화면을 내릴수록 조각들이 모여 한 장의 사진이 되는 것처럼,
-          전시장에 걸린 사진과 이 웹 페이지는 같은 조각보의 원리를 서로 다른 크기로 보여줍니다.
-        </p>
-      </div>
-
-      <!-- 원단 소개: 모시 9색을 조각보처럼 이어 붙임 (문구는 예시) -->
-      <div class="fabric">
-        <h3>Material — 모시, 아홉 가지 조각</h3>
-        <p>성기게 짠 올 사이로 빛이 비치는 모시. 작품에 쓰인 아홉 가지 색입니다.</p>
-
-        <ul class="patchwork" data-reveal>
-          <li style="--i: 0"><img src="images/fabric/01-gray.webp" alt="회색 모시" loading="lazy"><span>회색</span></li>
-          <li style="--i: 1"><img src="images/fabric/02-sand.webp" alt="모래색 모시" loading="lazy"><span>모래색</span></li>
-          <li style="--i: 2"><img src="images/fabric/03-red.webp" alt="적색 모시" loading="lazy"><span>적색</span></li>
-          <li style="--i: 3"><img src="images/fabric/04-yellow.webp" alt="황색 모시" loading="lazy"><span>황색</span></li>
-          <li style="--i: 4"><img src="images/fabric/05-navy.webp" alt="남색 모시" loading="lazy"><span>남색</span></li>
-          <li style="--i: 5"><img src="images/fabric/06-green.webp" alt="녹색 모시" loading="lazy"><span>녹색</span></li>
-          <li style="--i: 6"><img src="images/fabric/07-purple.webp" alt="자주색 모시" loading="lazy"><span>자주</span></li>
-          <li style="--i: 7"><img src="images/fabric/08-ink.webp" alt="먹색 모시" loading="lazy"><span>먹색</span></li>
-          <li style="--i: 8"><img src="images/fabric/09-raw.webp" alt="생지 모시" loading="lazy"><span>생지</span></li>
-        </ul>
-      </div>
     </section>
 
     <!-- ========== INFO ========== -->
@@ -202,20 +333,24 @@
           <dd>2026 정기전</dd>
         </div>
         <div>
-          <dt>기간</dt>
-          <dd>추후 공지</dd>
-        </div>
-        <div>
-          <dt>장소</dt>
-          <dd>추후 공지</dd>
+          <dt>작품</dt>
+          <dd>조각보 — 귀한 것을 감싸다</dd>
         </div>
         <div>
           <dt>작가</dt>
-          <dd>이름</dd>
+          <dd>박성민 · 패션파트</dd>
         </div>
         <div>
-          <dt>모델</dt>
-          <dd>이름</dd>
+          <dt>출력</dt>
+          <dd>A0(841×1189mm) · 프리미엄 에코매트지 · 블랙 알루미늄 액자</dd>
+        </div>
+        <div>
+          <dt>기간</dt>
+          <dd>2026. 11. 25 (수) – 11. 27 (금)</dd>
+        </div>
+        <div>
+          <dt>장소</dt>
+          <dd>어울림누리 1층 어울림미술관</dd>
         </div>
       </dl>
     </section>
@@ -223,12 +358,15 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 조각보</p>
+    <p>© 2026 박성민 · 조각보 — 귀한 것을 감싸다</p>
   </footer>
+
+  <!-- 짧은 알림 (링크 복사 등) -->
+  <p class="toast" role="status" aria-live="polite"></p>
 
   <!-- 사진 크게 보기 -->
   <dialog class="lightbox" aria-label="사진 크게 보기">
-    <img class="lightbox__img" src="" alt="">
+    <img class="lightbox__img" alt="">
     <p class="lightbox__caption"><span class="lightbox__count"></span><span class="lightbox__title"></span></p>
     <button type="button" class="lightbox__close" aria-label="닫기">✕</button>
     <button type="button" class="lightbox__prev" aria-label="이전 사진">←</button>
